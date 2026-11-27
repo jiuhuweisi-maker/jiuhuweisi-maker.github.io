@@ -208,6 +208,29 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'wb-armor',
+    name: 'WB Armor 破甲链路',
+    en: 'WB ARMOR / CODEX BRIDGE',
+    description:
+      '给 Codex 桌面版接上本地反代与模型目录：Responses/SSE 事件兼容、图片输入、断流兜底与会话落盘修复，并附一键配置环境与启动竞态守护。',
+    tags: ['Codex', '反代', 'Responses API', '破甲'],
+    status: 'active',
+    category: 'ai',
+    icon: 'shield',
+    accent: 'mint',
+    url: 'https://github.com/jiuhuweisi-maker/wb-armor',
+    repo: 'https://github.com/jiuhuweisi-maker/wb-armor',
+    detail: {
+      problem:
+        '让 Codex 桌面版通过本地桥接使用自定义模型目录，同时修复重启后会话丢失、流式误判 incomplete、图片输入被拦和启动竞态弹窗。',
+      stack: ['Python', 'Node.js', 'Responses API / SSE', 'PowerShell'],
+      state: '一键配置环境脚本已集成四个反代服务与自动恢复守护；修复已提交到公开仓库。',
+      links: [
+        { label: '查看仓库', href: 'https://github.com/jiuhuweisi-maker/wb-armor' },
+      ],
+    },
+  },
+  {
     id: 'bistros-tavern',
     name: "Bistro's Tavern 本站",
     en: 'THIS VERY TAVERN',
