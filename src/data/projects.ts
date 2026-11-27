@@ -185,6 +185,31 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'stock-price-reveal',
+    name: '股票走势视频工作台',
+    en: 'STOCK PRICE REVEAL',
+    description:
+      '本地运行的 A 股、港股、美股历史走势与「收益揭晓」短视频制作台：支持 K 线复盘、横轴时间跨度滑块调节，以及导出 9:16 / 16:9 / 1:1 MP4、PNG 与 CSV。',
+    tags: ['股票走势', 'Canvas', 'ffmpeg', 'FastAPI'],
+    status: 'done',
+    category: 'video',
+    icon: 'chart',
+    accent: 'mint',
+    url: 'https://github.com/jiuhuweisi-maker/stock-price-reveal',
+    repo: 'https://github.com/jiuhuweisi-maker/stock-price-reveal',
+    note: '下载双击 启动.bat 即用',
+    detail: {
+      problem:
+        '把 A 股、港股、美股历史日线做成可交互复盘与收益揭晓短视频；无需 API Key，下载仓库后双击 启动.bat 即可在本地运行与导出。',
+      stack: ['Python / FastAPI', 'Canvas 2D', 'ffmpeg', '东方财富 / 腾讯财经 / Yahoo Finance'],
+      state: '独立仓库已公开（MIT）；预览、保存 PNG 与下载 CSV 开箱可用，导出 MP4 需本机 ffmpeg。',
+      links: [
+        { label: '查看仓库', href: 'https://github.com/jiuhuweisi-maker/stock-price-reveal' },
+        { label: '使用文档', href: 'https://github.com/jiuhuweisi-maker/stock-price-reveal#readme' },
+      ],
+    },
+  },
+  {
     id: 'tun-postmortem',
     name: 'TUN 代理自环复盘',
     en: 'NETWORK POSTMORTEM',
