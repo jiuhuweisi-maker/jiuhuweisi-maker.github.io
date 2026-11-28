@@ -233,6 +233,31 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'flclash-usb-auto-switch',
+    name: 'FlClash 手机 USB + 热点无感切换',
+    en: 'FLCLASH USB AUTO-SWITCH',
+    description:
+      'Windows 连接安卓 USB 共享网络与电脑热点/WLAN 时的无感切换工具集：通过 ADB 端口转发与 Mihomo fallback 故障转移组保持 FlClash TUN 常驻不断线，同时修复 TUN MTU、QUIC 与 AI/Copilot 分流阻塞。',
+    tags: ['FlClash', 'ADB', 'TUN', 'PowerShell'],
+    status: 'active',
+    category: 'network',
+    icon: 'radar',
+    accent: 'cyan',
+    url: 'https://github.com/jiuhuweisi-maker/flclash-usb-auto-switch',
+    repo: 'https://github.com/jiuhuweisi-maker/flclash-usb-auto-switch',
+    note: '插拔 USB 不断流',
+    detail: {
+      problem:
+        '解决安卓 USB RNDIS 共享网络下开电脑端 FlClash 导致 Gemini / Antigravity / Copilot 异常、双层代理卡顿，以及拔插 USB 需反复手关重开代理的痛点。',
+      stack: ['PowerShell', 'Python', 'ADB forward', 'Mihomo fallback / TUN'],
+      state: '仓库已脱敏公开（MIT），支持开机隐藏后台守护、端到端 SOCKS5 探活自愈与一键切回独立配置。',
+      links: [
+        { label: '查看仓库', href: 'https://github.com/jiuhuweisi-maker/flclash-usb-auto-switch' },
+        { label: '使用文档', href: 'https://github.com/jiuhuweisi-maker/flclash-usb-auto-switch#readme' },
+      ],
+    },
+  },
+  {
     id: 'wb-armor',
     name: 'WB Armor 破甲链路',
     en: 'WB ARMOR / CODEX BRIDGE',
