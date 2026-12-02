@@ -233,6 +233,32 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'vps-proxy-playbook',
+    name: 'VPS 代理搭建与踩坑手册',
+    en: 'VPS PROXY PLAYBOOK',
+    description:
+      '从零搭建与跨 IP 迁移代理栈的完整实践手册：涵盖 s-ui 数据库 BLOB 陷阱、Caddy 2.6 + Let\'s Encrypt 真证书、简洁单分组直连规则，以及 SSH 隧道免密本地管理面板。',
+    tags: ['VPS', 's-ui', 'Caddy', 'SSH 隧道'],
+    status: 'done',
+    category: 'network',
+    icon: 'shield',
+    accent: 'cyan',
+    url: 'https://github.com/jiuhuweisi-maker/vps-proxy-playbook',
+    repo: 'https://github.com/jiuhuweisi-maker/vps-proxy-playbook',
+    note: '含脱敏面板与规则模板',
+    detail: {
+      problem:
+        '沉淀跨机迁移、客户端自签证书导入失败、TUN 自环、国内 CDN 泄露真实 IP 等真实踩坑与解法，并提供开箱即用的脱敏模板与本地免密管理面板源码。',
+      stack: ['s-ui / sing-box', 'Caddy 2.6 / ACME', 'Mihomo 规则', 'Python / SQLite / SSH 隧道'],
+      state: '已脱敏公开；含部署迁移、规则避坑、面板设计文档与配置模板，不含任何真实 IP 或凭据。',
+      links: [
+        { label: '查看仓库', href: 'https://github.com/jiuhuweisi-maker/vps-proxy-playbook' },
+        { label: '迁移踩坑', href: 'https://github.com/jiuhuweisi-maker/vps-proxy-playbook/blob/main/docs/01-deploy-and-migration.md' },
+        { label: '规则避坑', href: 'https://github.com/jiuhuweisi-maker/vps-proxy-playbook/blob/main/docs/02-pitfalls-and-rules.md' },
+      ],
+    },
+  },
+  {
     id: 'flclash-usb-auto-switch',
     name: 'FlClash 手机 USB + 热点无感切换',
     en: 'FLCLASH USB AUTO-SWITCH',
