@@ -287,8 +287,8 @@ export const projects: Project[] = [
     id: 'wb-armor',
     name: 'WB Armor 破甲链路',
     en: 'WB ARMOR / CODEX BRIDGE',
-    description:
-      '基于 Bailan766/wb-armor 的增强 fork：修复 Codex Responses 事件、图片输入、断流与会话落盘，附 Windows 一键配置环境和更新后只读数据库修复脚本。',
+      description:
+        '基于 Bailan766/wb-armor 的增强 fork：修复 Codex Responses 事件、图片输入、断流与会话落盘，附 Windows 一键配置环境、更新后数据库修复与秒退容错。',
     tags: ['Codex', '反代', 'Responses API', '增强 fork'],
     status: 'active',
     category: 'ai',
