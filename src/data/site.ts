@@ -85,3 +85,25 @@ export const interests: string[] = [
   'Automation',
   'Digital Creator',
 ];
+
+export interface GearItem {
+  label: string;
+  href: string;
+}
+
+/** 店主自用装备外链配置：后续追加 API 中转、海外卡等只需往数组里加一项。 */
+export const gears: GearItem[] = [
+  {
+    label: '⚡ 自用 VPS · DediRock ↗',
+    href: 'https://go.jiuhuweisi.me/vps',
+  },
+  // 后续扩展示例：
+  // {
+  //   label: '🔌 自用 API 中转 ↗',
+  //   href: 'https://go.jiuhuweisi.me/api',
+  // },
+  // {
+  //   label: '💳 海外支付卡 ↗',
+  //   href: 'https://go.jiuhuweisi.me/card',
+  // },
+];

@@ -1,6 +1,6 @@
 ---
 import OwnerCrest from './OwnerCrest.astro';
-import { interests } from '../data/site';
+import { gears, interests } from '../data/site';
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title">
@@ -44,6 +44,24 @@ import { interests } from '../data/site';
           <p class="sheet__label">兴趣 / INTERESTS</p>
           <ul class="tag-list tag-list--dark" aria-label="兴趣标签">
             {interests.map((item) => <li><span aria-hidden="true">✦</span> {item}</li>)}
+          </ul>
+        </div>
+
+        <div class="sheet__gear">
+          <p class="sheet__label">装备 / GEAR</p>
+          <ul class="gear-list" aria-label="自用装备">
+            {gears.map((item) => (
+              <li>
+                <a
+                  class="gear-link"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
