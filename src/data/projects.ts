@@ -233,6 +233,32 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'residential-dual-exit-rules',
+    name: '双出口精准家宽分流规则',
+    en: 'RESIDENTIAL DUAL-EXIT RULES',
+    description:
+      '面向住宅家宽 IP + 高并发机房 IP 双出口的精准分流规则集与脱敏模板：将 AI、流媒体、高风控站点与 60 个 IP/纯净度检测站留在住宅家宽，海外 DoH、GitHub 下载与 MATCH 兜底卸荷到机房，彻底解决家宽并发上限打爆拒连。',
+    tags: ['Mihomo', 'FlClash', 'Shadowrocket', '家宽分流'],
+    status: 'active',
+    category: 'network',
+    icon: 'portal',
+    accent: 'cyan',
+    url: 'https://github.com/jiuhuweisi-maker/residential-dual-exit-rules',
+    repo: 'https://github.com/jiuhuweisi-maker/residential-dual-exit-rules',
+    note: '支持 rule-providers 自动同步',
+    detail: {
+      problem:
+        '商用静态住宅出口通常存在 75–80 并发连接上限，桌面端全量走家宽易触发 SOCKS5 拒连；本项目拆分 8 份模块化规则集与独立可切换「广告拦截」策略组（iPhone 特供默认不拦截），兼顾纯净度与稳定性。',
+      stack: ['Mihomo / FlClash', 'Shadowrocket', 'Classical Rule Providers', 'YAML Templates'],
+      state: '已脱敏公开（MIT）；提供 8 份远程 rule-providers 规则集与 3 份脱敏开箱模板，通过 mihomo -t 全量校验。',
+      links: [
+        { label: '查看仓库', href: 'https://github.com/jiuhuweisi-maker/residential-dual-exit-rules' },
+        { label: '规则集目录', href: 'https://github.com/jiuhuweisi-maker/residential-dual-exit-rules/tree/main/rules' },
+        { label: '配置模板', href: 'https://github.com/jiuhuweisi-maker/residential-dual-exit-rules/tree/main/templates' },
+      ],
+    },
+  },
+  {
     id: 'vps-proxy-playbook',
     name: 'VPS 代理搭建与踩坑手册',
     en: 'VPS PROXY PLAYBOOK',
