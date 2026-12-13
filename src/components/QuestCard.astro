@@ -13,7 +13,12 @@ const linked = Boolean(p.url);
 ---
 
 <article
-  class:list={['quest-card', `accent-${p.accent}`, linked ? 'is-linked' : 'is-locked']}
+  class:list={[
+    'quest-card',
+    `accent-${p.accent}`,
+    linked ? 'is-linked' : 'is-locked',
+    p.variant === 'forbidden' && 'quest-card--forbidden',
+  ]}
   data-category={p.category}
   data-reveal
   style={`--delay:${(index % 3) * 70}ms`}
@@ -22,8 +27,26 @@ const linked = Boolean(p.url);
   <span class="quest-card__select" aria-hidden="true">▶</span>
 
   <div class="quest-card__top">
-    <span class="quest-card__icon"><PixelIcon name={p.icon} size={44} /></span>
-    <span class:list={['status-badge', `status-${p.status}`]} title={status.hint}>{status.label}</span>
+    <span class="quest-card__icon">
+      {p.iconImage ? (
+        <img
+          class="quest-card__icon-img"
+          src={p.iconImage}
+          alt={`${p.name} 图标`}
+          width="44"
+          height="44"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <PixelIcon name={p.icon} size={44} />
+      )}
+    </span>
+    {p.variant === 'forbidden' && p.badgeLabel ? (
+      <span class="status-badge status-forbidden" title="禁忌契约 · 正在营业">{p.badgeLabel}</span>
+    ) : (
+      <span class:list={['status-badge', `status-${p.status}`]} title={status.hint}>{status.label}</span>
+    )}
   </div>
 
   <p class="quest-card__en">{p.en}</p>
@@ -39,8 +62,19 @@ const linked = Boolean(p.url);
   <div class="quest-card__footer">
     {linked ? (
       <Fragment>
-        <a class="btn btn--small btn--primary quest-card__cta" href={p.url} target="_blank" rel="noopener noreferrer">
-          访问项目 <span aria-hidden="true">▶</span>
+        <a
+          class:list={[
+            'btn',
+            'btn--small',
+            'btn--primary',
+            'quest-card__cta',
+            p.variant === 'forbidden' && 'quest-card__cta--forbidden',
+          ]}
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {p.ctaLabel ?? '访问项目'} <span aria-hidden="true">▶</span>
         </a>
         {p.repo && (
           <a
@@ -72,7 +106,7 @@ const linked = Boolean(p.url);
       href={p.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`访问项目：${p.name}`}
+      aria-label={p.variant === 'forbidden' ? `签下契约：${p.name}` : `访问项目：${p.name}`}
     ></a>
   )}
 </article>

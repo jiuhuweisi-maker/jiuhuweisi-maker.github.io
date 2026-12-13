@@ -41,6 +41,14 @@ export interface Project {
   category: ProjectCategory;
   icon: IconName;
   accent: ProjectAccent;
+  /** 特殊皮肤：'forbidden' = 恶魔酒馆禁忌契约（深暗紫黑 + 玫红霓虹） */
+  variant?: 'forbidden';
+  /** 用本地图片替代像素图标（与 icon 二选一，目前仅特殊皮肤使用） */
+  iconImage?: string;
+  /** 特殊皮肤的自定义状态牌文案 */
+  badgeLabel?: string;
+  /** 特殊皮肤的主按钮文案 */
+  ctaLabel?: string;
   /** 卡片整体 + 「访问项目」按钮指向的真实地址；没有公开地址时省略 */
   url?: string;
   /** 真实 GitHub 仓库地址；省略则不显示 GitHub 按钮 */
@@ -69,6 +77,25 @@ export const CATEGORY_META: { id: ProjectCategory | 'all'; label: string }[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 'pukey-trainer',
+    name: 'Bistro Trainer · 恶魔酒馆代打终端',
+    en: 'DEMON BAR / FORBIDDEN CONTRACT',
+    description:
+      '亲爱的，手抖了吗？还是怕被我灌到死呀？不如把杯子交给我吧——实时透视三杯真实度数、全自动算牌核爆、11 条结局路线一条不落。别挣扎了，点进来……是你需要地狱哦♡',
+    tags: ['UE4SS', '透视代打', '11 结局', 'Python'],
+    status: 'active',
+    category: 'ai',
+    icon: 'mug',
+    accent: 'rose',
+    variant: 'forbidden',
+    iconImage: '/femme_hell_icon.png',
+    badgeLabel: '禁忌契约',
+    ctaLabel: '签下契约',
+    url: 'https://github.com/jiuhuweisi-maker/pukey-auto-drink',
+    repo: 'https://github.com/jiuhuweisi-maker/pukey-auto-drink',
+    note: '乖乖坐好，这杯我亲自喂你喝下去。',
+  },
   {
     id: 'whale-ring',
     name: '鲸戒 · QQ AI 机器人',

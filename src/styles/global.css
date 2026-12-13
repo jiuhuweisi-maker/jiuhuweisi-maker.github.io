@@ -1071,6 +1071,153 @@ code {
   color: #f0d7ab;
 }
 
+/* ---------- 特殊委托：恶魔酒馆 · 禁忌契约（V1.10）
+   与其他羊皮纸卡完全区隔：深暗紫黑底 + 玫红像素边框 + 暗红霓虹外发光，
+   尺寸 / 内边距 / 网格位置沿用 .quest-card，不改变三列布局 ---------- */
+.quest-card--forbidden {
+  background:
+    radial-gradient(120% 90% at 84% 0%, rgba(232, 62, 140, 0.24), transparent 58%),
+    linear-gradient(165deg, #160b18 0%, #1d0d1f 52%, #240f24 100%);
+  border-color: #ff2e63;
+  color: #ffe3ec;
+  box-shadow:
+    0 0 0 3px #3a0c20,
+    0 0 18px rgba(255, 46, 99, 0.24),
+    5px 6px 0 rgba(12, 4, 12, 0.62);
+}
+/* 顶部一条细霓虹线，强化“违禁营业”的招牌感 */
+.quest-card--forbidden::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff2e63 35%, #e83e8c 65%, transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.quest-card--forbidden.is-linked:hover,
+.quest-card--forbidden.is-linked:focus-within {
+  border-color: #ff5c86;
+  box-shadow:
+    0 0 0 3px #56122c,
+    0 0 32px rgba(255, 46, 99, 0.5),
+    9px 11px 0 rgba(12, 4, 12, 0.68);
+}
+.quest-card--forbidden .quest-card__pin {
+  background: #ff2e63;
+  border-color: #2a0a16;
+  box-shadow: 0 0 10px rgba(255, 46, 99, 0.75);
+}
+.quest-card--forbidden .quest-card__select { color: #ff5c86; }
+.quest-card--forbidden .quest-card__en {
+  color: #ff7aa2;
+  letter-spacing: 0.1em;
+}
+.quest-card--forbidden .quest-card__title {
+  color: #fff0f5;
+  text-shadow: 0 0 14px rgba(255, 46, 99, 0.38), 2px 2px 0 rgba(20, 4, 14, 0.9);
+}
+.quest-card--forbidden .quest-card__desc { color: #ffd9e4; }
+.quest-card--forbidden .quest-card__note {
+  color: #ff6f9c;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.quest-card--forbidden .tag-list li {
+  color: #ffb3cb;
+  background: rgba(58, 10, 26, 0.85);
+  border-color: rgba(255, 46, 99, 0.55);
+  box-shadow: inset 1px 1px 0 rgba(255, 122, 162, 0.14);
+}
+.quest-card--forbidden .quest-card__footer {
+  border-top-color: rgba(255, 46, 99, 0.32);
+}
+/* 图标框：细玫红边 + 暗红内圈，悬停轻微放大并抖一下 */
+.quest-card--forbidden .quest-card__icon {
+  padding: 3px;
+  background: #120710;
+  border: 2px solid #ff2e63;
+  box-shadow:
+    inset 0 0 0 2px #2a0a16,
+    0 0 14px rgba(255, 46, 99, 0.32);
+}
+.quest-card__icon-img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  border: 1px solid rgba(255, 92, 134, 0.6);
+  transition: transform 0.16s steps(2);
+}
+.quest-card--forbidden:hover .quest-card__icon-img,
+.quest-card--forbidden:focus-within .quest-card__icon-img {
+  transform: scale(1.07);
+  animation: forbiddenWiggle 0.32s steps(2, end) 1;
+}
+/* 状态牌：暗红底 + 亮粉字 + 呼吸灯 */
+.status-forbidden {
+  color: #ffd0de;
+  background: #3a0a18;
+  border-color: #ff2e63;
+  text-shadow: 0 0 8px rgba(255, 46, 99, 0.8);
+  animation: forbiddenBreath 2.6s steps(2, end) infinite;
+}
+/* 主按钮：玫红高亮底 + 白字 */
+.quest-card__cta--forbidden {
+  color: #fff7fa;
+  background: linear-gradient(180deg, #ff3f72, #d81e4e);
+  border-color: #2a0a16;
+  text-shadow: 1px 1px 0 rgba(70, 0, 20, 0.55);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.28),
+    inset -2px -2px 0 rgba(70, 0, 20, 0.28),
+    0 4px 0 #570f26;
+}
+.quest-card__cta--forbidden:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+    0 6px 0 #570f26,
+    0 0 16px rgba(255, 46, 99, 0.45);
+}
+.quest-card__cta--forbidden:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #570f26;
+}
+/* 次按钮：暗紫底 + 玫红边 */
+.quest-card--forbidden .repo-link {
+  color: #ffb3cb;
+  background: #230b24;
+  border-color: #ff2e63;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 46, 99, 0.16),
+    0 3px 0 #2a0a16;
+  --icon-a: #ff7aa2;
+}
+.quest-card--forbidden .repo-link:hover {
+  color: #ffe3ec;
+  background: #35102f;
+}
+@keyframes forbiddenBreath {
+  0%, 100% {
+    border-color: #d92554;
+    box-shadow: 0 0 6px rgba(255, 46, 99, 0.3), inset 0 0 6px rgba(255, 46, 99, 0.18);
+  }
+  50% {
+    border-color: #ff5c86;
+    box-shadow: 0 0 16px rgba(255, 46, 99, 0.65), inset 0 0 10px rgba(255, 46, 99, 0.35);
+  }
+}
+@keyframes forbiddenWiggle {
+  0% { transform: translateX(0) scale(1.04); }
+  35% { transform: translateX(-1px) scale(1.07); }
+  70% { transform: translateX(1px) scale(1.07); }
+  100% { transform: translateX(0) scale(1.07); }
+}
+
 /* ---------- quest dossiers（只有带 detail 的项目才会生成） ---------- */
 .dossier-jump {
   position: relative;
