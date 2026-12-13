@@ -34,9 +34,14 @@ export function initSupportTip(): void {
     modal.hidden = false;
     opener.setAttribute('aria-expanded', 'true');
     lockScroll(true);
-    if (card) card.scrollTop = 0;
-    // 聚焦对话框容器而非关闭按钮：读屏会播报标题，也不会一打开就显示按钮焦点框
-    window.requestAnimationFrame(() => card?.focus({ preventScroll: true }));
+    if (card) {
+      card.scrollTop = 0;
+      // 聚焦对话框容器而非关闭按钮：读屏会播报标题，也不会一打开就显示按钮焦点框
+      card.focus({ preventScroll: true });
+      if (document.activeElement !== card) {
+        window.requestAnimationFrame(() => card.focus({ preventScroll: true }));
+      }
+    }
   };
 
   const hide = () => {
@@ -86,4 +91,66 @@ export function initSupportTip(): void {
   modal.querySelector('.tip-modal__scrim')?.addEventListener('touchmove', (event) => {
     event.preventDefault();
   }, { passive: false });
+
+  /**
+   * 分享链接直达：?sponsor=1 或 #sponsor
+   * 先滚到按钮（保留「店主档案」上下文），等滚动到位再打开弹窗，
+   * 最后清掉 URL 标识，避免刷新重复弹出。只删自己的参数，其余原样保留。
+   */
+  const cleanSponsorUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      let dirty = false;
+      if (url.searchParams.get('sponsor') === '1') {
+        url.searchParams.delete('sponsor');
+        dirty = true;
+      }
+      if (url.hash === '#sponsor') {
+        url.hash = '';
+        dirty = true;
+      }
+      if (dirty) {
+        window.history.replaceState(
+          window.history.state,
+          '',
+          `${url.pathname}${url.search}${url.hash}`
+        );
+      }
+    } catch {
+      // 极老浏览器或受限环境不支持 URL 构造时，静默跳过，不影响弹窗
+    }
+  };
+
+  const fromUrl = () => {
+    const url = new URL(window.location.href);
+    const wanted = url.searchParams.get('sponsor') === '1' || url.hash === '#sponsor';
+    if (!wanted) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let started = false;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      opener.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      window.setTimeout(() => {
+        // 图片/字体加载后页面会变高，滚动目标可能早已跑出视口；打开前校正一次
+        const box = opener.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) {
+          opener.scrollIntoView({ behavior: 'auto', block: 'center' });
+        }
+        show();
+        cleanSponsorUrl();
+      }, reduce ? 120 : 500);
+    };
+
+    // 等整页资源加载完再定位，避免头图撑高后按钮位置整体下移；
+    // 最多等 1.2s，不让卡住的第三方资源拖住弹窗。
+    if (document.readyState === 'complete') start();
+    else {
+      window.addEventListener('load', start, { once: true });
+      window.setTimeout(start, 1200);
+    }
+  };
+
+  fromUrl();
 }
