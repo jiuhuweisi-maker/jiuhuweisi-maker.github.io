@@ -1552,6 +1552,13 @@ code {
   border: 1px solid rgba(255, 217, 138, 0.18);
   pointer-events: none;
 }
+/* 容器只承接初始焦点，不画焦点框；键盘 Tab 到具体按钮时再显示 */
+.tip-modal__card:focus,
+.tip-modal__card:focus-visible { outline: none; }
+.tip-modal__close:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 2px;
+}
 .tip-modal__close {
   position: absolute;
   top: 6px;

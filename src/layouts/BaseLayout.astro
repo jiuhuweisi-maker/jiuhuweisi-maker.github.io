@@ -82,6 +82,7 @@ const ogImage = new URL(site.ogImage, site.domain).href;
         aria-modal="true"
         aria-labelledby="tip-modal-title"
         aria-describedby="tip-modal-text"
+        tabindex="-1"
       >
         <button class="tip-modal__close" type="button" data-tip-close aria-label="关闭弹窗">×</button>
         <p class="tip-modal__tag">SUPPORT · TAVERN TIP</p>
@@ -95,7 +96,6 @@ const ogImage = new URL(site.ogImage, site.domain).href;
             alt="支付宝收款码"
             width="609"
             height="609"
-            loading="lazy"
             decoding="async"
           />
         </figure>

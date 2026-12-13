@@ -12,7 +12,6 @@ export function initSupportTip(): void {
   if (!modal || !opener) return;
 
   const card = modal.querySelector<HTMLElement>('.tip-modal__card');
-  const closeBtn = modal.querySelector<HTMLElement>('.tip-modal__close');
   let open = false;
   let lastFocus: HTMLElement | null = null;
 
@@ -36,8 +35,8 @@ export function initSupportTip(): void {
     opener.setAttribute('aria-expanded', 'true');
     lockScroll(true);
     if (card) card.scrollTop = 0;
-    // 等一帧，确保 display 生效后焦点落在关闭按钮上
-    window.requestAnimationFrame(() => closeBtn?.focus({ preventScroll: true }));
+    // 聚焦对话框容器而非关闭按钮：读屏会播报标题，也不会一打开就显示按钮焦点框
+    window.requestAnimationFrame(() => card?.focus({ preventScroll: true }));
   };
 
   const hide = () => {
