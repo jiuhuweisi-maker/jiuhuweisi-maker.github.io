@@ -73,6 +73,36 @@ const ogImage = new URL(site.ogImage, site.domain).href;
     <TavernDialogue />
     <TavernPlayer />
 
+    <!-- 请作者喝酒：支付宝收款码弹窗（V1.8） -->
+    <div class="tip-modal" id="tip-modal" hidden>
+      <div class="tip-modal__scrim" data-tip-close></div>
+      <div
+        class="tip-modal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tip-modal-title"
+        aria-describedby="tip-modal-text"
+      >
+        <button class="tip-modal__close" type="button" data-tip-close aria-label="关闭弹窗">×</button>
+        <p class="tip-modal__tag">SUPPORT · TAVERN TIP</p>
+        <h3 class="tip-modal__title" id="tip-modal-title">请店主喝杯酒</h3>
+        <p class="tip-modal__text" id="tip-modal-text">
+          如果这些折腾出来的小工具或分享对你有帮助，欢迎请店主喝一杯！
+        </p>
+        <figure class="tip-modal__qr">
+          <img
+            src="/alipay_qr.jpg"
+            alt="支付宝收款码"
+            width="609"
+            height="609"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <p class="tip-modal__hint">打开支付宝扫一扫</p>
+      </div>
+    </div>
+
     <script>
       import '../scripts/tavern';
     </script>

@@ -25,6 +25,7 @@ import {
 } from '../data/tavern';
 import { TavernVideoManager } from './tavern-video';
 import { initUiFeedback } from './ui-feedback';
+import { initSupportTip } from './support-tip';
 
 /** V1.5 统一视频管理器（模块级单例：与 TavernLife 共享点击通知，不改其状态机） */
 let videoManager: TavernVideoManager | null = null;
@@ -1008,6 +1009,8 @@ function boot(): void {
 
   // V1.7：全站按钮按下反馈（纯视觉、事件委托，不改任何原有点击逻辑）
   initUiFeedback();
+  // V1.8：店主档案的「请作者喝酒」收款码弹窗
+  initSupportTip();
 
   const frame = one<HTMLElement>('[data-scene]');
   const img = one<HTMLImageElement>('.scene-frame__art img', frame ?? document);

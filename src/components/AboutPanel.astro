@@ -1,5 +1,6 @@
 ---
 import OwnerCrest from './OwnerCrest.astro';
+import PixelIcon from './PixelIcon.astro';
 import { gears, interests } from '../data/site';
 ---
 
@@ -19,6 +20,17 @@ import { gears, interests } from '../data/site';
         </div>
         <p class="sheet__online"><i aria-hidden="true"></i> 在线折腾中</p>
         <p class="sheet__sidenote">「想到什么，就先做出来再说。」</p>
+        <button
+          class="tip-btn"
+          type="button"
+          data-tip-open
+          aria-haspopup="dialog"
+          aria-controls="tip-modal"
+          aria-expanded="false"
+        >
+          <PixelIcon name="mug" size={18} class="tip-btn__icon" />
+          <span>请作者喝酒</span>
+        </button>
       </div>
 
       <div class="sheet__body">
