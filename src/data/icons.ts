@@ -277,6 +277,21 @@ export const ICONS: Record<string, string[]> = {
     '....dddd....',
     '............',
   ],
+  /** 原创像素复古跳灯跑车：用于 AKINA 01 雨夜漂移环线 */
+  car: [
+    '............',
+    '............',
+    '...bbbbbb...',
+    '..bccccccb..',
+    '.bddddddddb.',
+    'baaaaaaaaaab',
+    'bccaaccaaccb',
+    'baaaaaaaaaab',
+    '.bbbaaaabbb.',
+    '.b.b....b.b.',
+    '..b......b..',
+    '............',
+  ],
 };
 
 export type IconName = keyof typeof ICONS;

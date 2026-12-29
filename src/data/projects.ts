@@ -78,6 +78,32 @@ export const CATEGORY_META: { id: ProjectCategory | 'all'; label: string }[] = [
 
 export const projects: Project[] = [
   {
+    id: 'akina-01-drift',
+    name: 'AKINA 01 · 雨夜漂移环线',
+    en: 'NIGHT CIRCUIT DRIFT / THREE.JS',
+    description:
+      '秋名山与赛博涩谷双闭环雨夜 3D 漂移竞速：6 台实车车库与 4 维改装、零卡顿分叉落雷与斑马线奇遇、127 BPM Tokyo Drift 卡拍漂移，支持亲录 1 圈数据作为「车神」AI 同场对决。',
+    tags: ['Three.js', '雨夜漂移', '6 车车库', '亲录车神 AI'],
+    status: 'done',
+    category: 'network',
+    icon: 'car',
+    accent: 'cyan',
+    url: 'https://jiuhuweisi.me/akina-01-drift/',
+    repo: 'https://github.com/jiuhuweisi-maker/akina-01-drift',
+    note: '双站已上线 · 手机电脑直接飙车',
+    detail: {
+      problem:
+        '在纯浏览器里跑出高帧率、手感跟手、有雨夜氛围且可长期刷圈的 3D 漂移环线，支持玩家用自己的实录跑圈直接训练「车神」AI 对手。',
+      stack: ['Three.js', 'Vite', 'Web Audio', 'GLB 懒加载', 'GitHub Pages / Cloudflare Pages'],
+      state: '已完成双闭环赛道、6 车改装、亲录车神 AI、写实落雷特效与桌面/移动端自适应，可直接在浏览器全屏开玩。',
+      links: [
+        { label: 'GitHub Pages 直玩版 (jiuhuweisi.me)', href: 'https://jiuhuweisi.me/akina-01-drift/' },
+        { label: '实验室站内试玩 (jiuhuweisi.com)', href: 'https://jiuhuweisi.com/play/akina-01-drift' },
+        { label: 'GitHub 源码仓库', href: 'https://github.com/jiuhuweisi-maker/akina-01-drift' },
+      ],
+    },
+  },
+  {
     id: 'pukey-trainer',
     name: 'Bistro Trainer · 恶魔酒馆代打终端',
     en: 'DEMON BAR / FORBIDDEN CONTRACT',
