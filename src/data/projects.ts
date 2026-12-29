@@ -88,18 +88,17 @@ export const projects: Project[] = [
     category: 'network',
     icon: 'car',
     accent: 'cyan',
-    url: 'https://jiuhuweisi.me/akina-01-drift/',
+    url: 'https://github.com/jiuhuweisi-maker/akina-01-drift',
     repo: 'https://github.com/jiuhuweisi-maker/akina-01-drift',
-    note: '双站已上线 · 手机电脑直接飙车',
+    note: '开源仓库 · 在线试玩见 jiuhuweisi.com',
     detail: {
       problem:
         '在纯浏览器里跑出高帧率、手感跟手、有雨夜氛围且可长期刷圈的 3D 漂移环线，支持玩家用自己的实录跑圈直接训练「车神」AI 对手。',
-      stack: ['Three.js', 'Vite', 'Web Audio', 'GLB 懒加载', 'GitHub Pages / Cloudflare Pages'],
-      state: '已完成双闭环赛道、6 车改装、亲录车神 AI、写实落雷特效与桌面/移动端自适应，可直接在浏览器全屏开玩。',
+      stack: ['Three.js', 'Vite', 'Web Audio', 'GLB 懒加载', 'Cloudflare Pages'],
+      state: '已完成双闭环赛道、6 车改装、亲录车神 AI、4 档分辨率与横屏全屏自适应，在线试玩托管于 jiuhuweisi.com。',
       links: [
-        { label: 'GitHub Pages 直玩版 (jiuhuweisi.me)', href: 'https://jiuhuweisi.me/akina-01-drift/' },
-        { label: '实验室站内试玩 (jiuhuweisi.com)', href: 'https://jiuhuweisi.com/play/akina-01-drift' },
         { label: 'GitHub 源码仓库', href: 'https://github.com/jiuhuweisi-maker/akina-01-drift' },
+        { label: '在线试玩 (jiuhuweisi.com)', href: 'https://jiuhuweisi.com/play/akina-01-drift' },
       ],
     },
   },
