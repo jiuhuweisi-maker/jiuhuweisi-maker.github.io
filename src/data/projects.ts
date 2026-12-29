@@ -78,6 +78,32 @@ export const CATEGORY_META: { id: ProjectCategory | 'all'; label: string }[] = [
 
 export const projects: Project[] = [
   {
+    id: 'neon-rain',
+    name: 'NEON RAIN · 雨夜一闪',
+    en: '4K RHYTHM / THREE.JS',
+    description:
+      '东京雨夜四轨（D/F/J/K + 上滑重斩）3D 音游：11 首曲库双难度谱面、5 位可切换角色、无遮挡激光灯效、60Hz/120Hz 帧率调节与一键全屏，桌面键盘与手机横屏多指触控均已实测优化。',
+    tags: ['Three.js', '4K 音游', '11 首曲库', '60/120Hz'],
+    status: 'active',
+    category: 'network',
+    icon: 'flask',
+    accent: 'cyan',
+    url: 'https://jiuhuweisi.com/play/neon-rain',
+    repo: 'https://github.com/jiuhuweisi-maker/neon-rain',
+    note: '在线试玩 · jiuhuweisi.com',
+    detail: {
+      problem:
+        '在纯浏览器里还原爽快跟手的 4K 音游体验：严格 BPM 拍格量化、对称异手双押、16 分交替交互、清脆上滑音效，并针对手机横屏做到低延迟多指触控与全屏防遮挡。',
+      stack: ['Three.js', 'Vite', 'Web Audio', 'GLB 懒加载', 'Cloudflare Pages'],
+      state: '已完成 11 首曲目（含 AIZO 等）、5 角色、60/120Hz 切换、常驻全屏与安卓真机横屏触控实测，完整试玩托管于 jiuhuweisi.com。',
+      links: [
+        { label: '在线试玩 (jiuhuweisi.com)', href: 'https://jiuhuweisi.com/play/neon-rain' },
+        { label: 'GitHub 源码仓库', href: 'https://github.com/jiuhuweisi-maker/neon-rain' },
+        { label: '音乐作者 · 司冯版 (B站)', href: 'https://space.bilibili.com/295034799' },
+      ],
+    },
+  },
+  {
     id: 'akina-01-drift',
     name: 'AKINA 01 · 雨夜漂移环线',
     en: 'NIGHT CIRCUIT DRIFT / THREE.JS',
